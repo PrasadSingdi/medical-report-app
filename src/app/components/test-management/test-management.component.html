@@ -1,0 +1,172 @@
+<div class="card">
+  <h2>Manage Tests</h2>
+
+  <div class="management-grid">
+    <!-- Left Panel: Tests List -->
+    <div class="tests-panel">
+      <div class="panel-header">
+        <h3>Available Tests</h3>
+        <button 
+          (click)="showNewTestForm = !showNewTestForm"
+          class="secondary">
+          + New Test
+        </button>
+      </div>
+
+      <!-- New Test Form -->
+      <div *ngIf="showNewTestForm" class="form-card">
+        <h4>Create New Test</h4>
+        <div class="form-group">
+          <label>Test Name</label>
+          <input type="text" [(ngModel)]="newTest.name" placeholder="e.g., Complete Blood Picture">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" [(ngModel)]="newTest.category" placeholder="e.g., HAEMATOLOGY">
+        </div>
+        <div class="form-group">
+          <label>Method (Optional)</label>
+          <input type="text" [(ngModel)]="newTest.method" placeholder="e.g., Electrical Impedence">
+        </div>
+        <div class="form-group">
+          <label>Unit (Optional)</label>
+          <input type="text" [(ngModel)]="newTest.unit" placeholder="e.g., cells/cumm">
+        </div>
+
+        <h5 style="margin-top: 15px; margin-bottom: 10px;">Reference Interval (Optional)</h5>
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Min Value</label>
+            <input type="text" [(ngModel)]="newTest.biologicalReferenceInterval!.min" placeholder="e.g., 4000">
+          </div>
+          <div class="form-group">
+            <label>Max Value</label>
+            <input type="text" [(ngModel)]="newTest.biologicalReferenceInterval!.max" placeholder="e.g., 11000">
+          </div>
+          <div class="form-group">
+            <label>Unit</label>
+            <input type="text" [(ngModel)]="newTest.biologicalReferenceInterval!.unit" placeholder="e.g., cells/cumm">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button (click)="createNewTest()" class="primary">Create</button>
+          <button (click)="showNewTestForm = false" class="danger">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Tests List -->
+      <div class="tests-list">
+        <div *ngFor="let test of tests" class="test-item" [class.selected]="selectedTest?.id === test.id">
+          <button 
+            (click)="selectTest(test)"
+            class="test-select-btn">
+            <div class="test-name">{{ test.name }}</div>
+            <div class="test-category">{{ test.category }}</div>
+            <div class="test-count">{{ test.subTests.length }} sub-tests</div>
+          </button>
+          <button 
+            (click)="deleteTest(test.id)"
+            class="danger-small">🗑️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Test Details -->
+    <div class="details-panel">
+      <div *ngIf="!selectedTest" class="empty-state">
+        <p>Select a test to view and manage its sub-tests</p>
+      </div>
+
+      <div *ngIf="selectedTest" class="form-card">
+        <div class="panel-header">
+          <h3>{{ selectedTest.name }}</h3>
+          <div class="header-actions">
+            <button (click)="updateTest()" class="primary">💾 Update</button>
+            <button (click)="cancelEdit()" class="danger">Cancel</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Test Name</label>
+          <input type="text" [(ngModel)]="selectedTest.name">
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" [(ngModel)]="selectedTest.category">
+        </div>
+
+        <!-- Sub-tests Section -->
+        <div class="sub-tests-section">
+          <div class="section-header">
+            <h4>Sub-Tests ({{ selectedTest.subTests.length }})</h4>
+            <button 
+              (click)="showNewSubTestForm = !showNewSubTestForm"
+              class="secondary">
+              + Add Sub-Test
+            </button>
+          </div>
+
+          <!-- New Sub-Test Form -->
+          <div *ngIf="showNewSubTestForm" class="sub-form-card">
+            <h5>New Sub-Test</h5>
+            <div class="form-group">
+              <label>Sub-Test Name *</label>
+              <input type="text" [(ngModel)]="newSubTest.name" placeholder="e.g., HAEMOGLOBIN">
+            </div>
+            <div class="form-group">
+              <label>Method</label>
+              <input type="text" [(ngModel)]="newSubTest.method" placeholder="e.g., Photometry">
+            </div>
+            <div class="form-group">
+              <label>Unit *</label>
+              <input type="text" [(ngModel)]="newSubTest.unit" placeholder="e.g., gm%">
+            </div>
+
+            <h5 style="margin-top: 15px; margin-bottom: 10px;">Reference Interval</h5>
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Min Value</label>
+                <input type="text" [(ngModel)]="newSubTest.biologicalReferenceInterval!.min" placeholder="e.g., 12.0">
+              </div>
+              <div class="form-group">
+                <label>Max Value</label>
+                <input type="text" [(ngModel)]="newSubTest.biologicalReferenceInterval!.max" placeholder="e.g., 15.0">
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <input type="text" [(ngModel)]="newSubTest.biologicalReferenceInterval!.unit" placeholder="e.g., gm%">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button (click)="addSubTest()" class="primary">Add</button>
+              <button (click)="resetSubTestForm()" class="danger">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Sub-tests List -->
+          <div class="sub-tests-list">
+            <div *ngIf="selectedTest.subTests.length === 0" class="empty-state">
+              <p>No sub-tests added yet</p>
+            </div>
+
+            <div *ngFor="let subTest of selectedTest.subTests" class="sub-test-item">
+              <div class="sub-test-content">
+                <div class="sub-test-name">{{ subTest.name }}</div>
+                <div class="sub-test-details">
+                  <span class="detail-tag">Method: {{ subTest.method }}</span>
+                  <span class="detail-tag">Unit: {{ subTest.unit }}</span>
+                  <span class="detail-tag">Range: {{ subTest.biologicalReferenceInterval.min }} - {{ subTest.biologicalReferenceInterval.max }} {{ subTest.biologicalReferenceInterval.unit }}</span>
+                </div>
+              </div>
+              <button 
+                (click)="deleteSubTest(subTest.id)"
+                class="danger-small">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

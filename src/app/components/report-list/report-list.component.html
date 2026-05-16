@@ -1,0 +1,81 @@
+<div class="card">
+  <h2>Saved Reports</h2>
+
+  <div *ngIf="reports.length === 0" class="empty-state">
+    <p>No reports saved yet. Create a report from the "Create Report" section.</p>
+  </div>
+
+  <div *ngIf="reports.length > 0" class="reports-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Report ID</th>
+          <th>Patient Name</th>
+          <th>Age/Gender</th>
+          <th>Req No.</th>
+          <th>Created Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let report of reports">
+          <td>{{ report.id }}</td>
+          <td>{{ report.patientInfo.firstName }} {{ report.patientInfo.lastName }}</td>
+          <td>{{ report.patientInfo.age }} / {{ report.patientInfo.gender }}</td>
+          <td>{{ report.patientInfo.reqNo }}</td>
+          <td>{{ formatDate(report.createdDate) }}</td>
+          <td class="actions">
+            <button (click)="downloadReport(report)" class="secondary" title="Download as PDF">📥</button>
+            <button (click)="printReport(report)" class="secondary" title="Print Report">🖨️</button>
+            <button (click)="deleteReport(report.id)" class="danger" title="Delete Report">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngFor="let report of reports" class="report-details">
+    <div class="details-header">
+      <h3>{{ report.patientInfo.firstName }} {{ report.patientInfo.lastName }} (ID: {{ report.id }})</h3>
+    </div>
+
+    <div class="details-grid">
+      <div class="detail-item">
+        <label>Req No:</label>
+        <span>{{ report.patientInfo.reqNo }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Vial ID:</label>
+        <span>{{ report.patientInfo.vialId }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Age/Gender:</label>
+        <span>{{ report.patientInfo.age }} / {{ report.patientInfo.gender }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Sample Type:</label>
+        <span>{{ report.patientInfo.sampleType }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Client:</label>
+        <span>{{ report.patientInfo.clientName }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Reported On:</label>
+        <span>{{ formatDate(report.patientInfo.reportedOn) }}</span>
+      </div>
+    </div>
+
+    <div class="tests-summary">
+      <h4>Tests Conducted:</h4>
+      <div *ngFor="let test of report.tests" class="test-summary">
+        <strong>{{ test.name }}</strong>
+        <ul>
+          <li *ngFor="let subTest of test.subTests">
+            {{ subTest.name }}: {{ subTest.observedValue || 'N/A' }} {{ subTest.unit }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

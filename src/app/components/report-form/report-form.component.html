@@ -1,0 +1,201 @@
+<div class="card">
+  <h2>{{ editingReportId ? '✏️ Edit' : '📝 Create' }} Medical Report</h2>
+  
+  <div class="form-section">
+    <h3>Patient Information</h3>
+    
+    <div class="grid-3">
+      <div class="form-group">
+        <label for="ownerType">Report recipient</label>
+        <select id="ownerType" [(ngModel)]="patientInfo.ownerType">
+          <option value="PATIENT">Patient</option>
+          <option value="HOSPITAL">Hospital</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="patientType">Patient Type <span class="required">*</span></label>
+        <select id="patientType" [(ngModel)]="patientInfo.patientType">
+          <option value="Mr.">Mr.</option>
+          <option value="Miss">Miss</option>
+          <option value="Mrs">Mrs</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="firstName">First Name <span class="required">*</span></label>
+        <input id="firstName" type="text" [(ngModel)]="patientInfo.firstName">
+      </div>
+      <div class="form-group">
+        <label for="middleName">Middle Name</label>
+        <input id="middleName" type="text" [(ngModel)]="patientInfo.middleName">
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="form-group">
+        <label for="lastName">Last Name <span class="required">*</span></label>
+        <input id="lastName" type="text" [(ngModel)]="patientInfo.lastName">
+      </div>
+      <div class="form-group">
+        <label for="age">Age <span class="required">*</span></label>
+        <input id="age" type="text" [(ngModel)]="patientInfo.age">
+      </div>
+      <div class="form-group">
+        <label for="gender">Gender <span class="required">*</span></label>
+        <select id="gender" [(ngModel)]="patientInfo.gender">
+          <option *ngFor="let opt of genderOptions" [value]="opt.value">{{ opt.label }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="mobile">Mobile Number</label>
+        <input id="mobile" type="tel" [(ngModel)]="patientInfo.mobileNumber">
+      </div>
+      <div class="form-group">
+        <label for="refDoctor">Ref. Doctor</label>
+        <input id="refDoctor" type="text" [(ngModel)]="patientInfo.refDoctor">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="vialId">Vial ID</label>
+        <div class="input-group">
+          <input id="vialId" type="text" [(ngModel)]="patientInfo.vialId" readonly>
+          <button type="button" (click)="generateVialId()" class="secondary">Generate</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reqNo">Req No. <span class="required">*</span></label>
+        <div class="input-group">
+          <input id="reqNo" type="text" [(ngModel)]="patientInfo.reqNo" readonly>
+          <button type="button" (click)="generateReqNo()" class="secondary">Generate</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="sampleType">Sample Type</label>
+        <select id="sampleType" [(ngModel)]="patientInfo.sampleType">
+          <option *ngFor="let type of sampleTypes" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="clientName">Client Name</label>
+        <select id="clientName" (change)="onClientChange($event)">
+          <option value="">Select a client</option>
+          <option *ngFor="let client of clientOptions" [value]="client.value">{{ client.label }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="clientCode">Client Code</label>
+        <input id="clientCode" type="text" [(ngModel)]="patientInfo.clientCode" readonly>
+      </div>
+      <div class="form-group">
+        <label for="collectedOn">Collected On</label>
+        <input id="collectedOn" type="datetime-local" [(ngModel)]="patientInfo.collectedOn">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="registeredOn">Registered On</label>
+        <input id="registeredOn" type="datetime-local" [(ngModel)]="patientInfo.registeredOn">
+      </div>
+      <div class="form-group">
+        <label for="reportedOn">Reported On</label>
+        <input id="reportedOn" type="datetime-local" [(ngModel)]="patientInfo.reportedOn">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Select Tests <span class="required">*</span></h3>
+    <div class="tests-selector">
+      <div class="available-tests">
+        <h4>Available Tests</h4>
+        <div class="test-list">
+          <div *ngFor="let test of tests" class="test-item" [class.selected]="isTestSelected(test)">
+            <button 
+              type="button" 
+              (click)="addTestToReport(test)"
+              class="test-btn">
+              {{ isTestSelected(test) ? '✓ Selected' : '+' }} {{ test.name }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="selected-tests">
+        <h4>Selected Tests</h4>
+        <div *ngIf="selectedTests.length === 0" class="empty-state">
+          <p>No tests selected. Click available tests to add them.</p>
+        </div>
+        
+        <div *ngFor="let test of selectedTests; let testIndex = index" class="test-card">
+          <div class="test-header">
+            <h5>{{ test.category }} - {{ test.name }}</h5>
+            <button 
+              type="button" 
+              (click)="removeTestFromReport(test.id)"
+              class="danger">
+              Remove
+            </button>
+          </div>
+
+          <table class="sub-tests-table">
+            <thead>
+              <tr>
+                <th>Test Name</th>
+                <th>Method</th>
+                <th>Observed Value</th>
+                <th>Unit</th>
+                <th>Reference Range</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let subTest of test.subTests; let subIndex = index" [class.below-min]="subTest.observedValue && parseFloat(subTest.observedValue) < parseFloat(subTest.biologicalReferenceInterval.min)" [class.above-max]="subTest.observedValue && parseFloat(subTest.observedValue) > parseFloat(subTest.biologicalReferenceInterval.max)">
+                <td>{{ subTest.name }}</td>
+                <td>{{ subTest.method }}</td>
+                <td>
+                  <input 
+                    type="text" 
+                    [(ngModel)]="subTest.observedValue"
+                    (change)="updateSubTestValue(testIndex, subIndex, subTest.observedValue)"
+                    placeholder="Enter value">
+                </td>
+                <td>{{ subTest.unit }}</td>
+                <td>{{ subTest.biologicalReferenceInterval.min }} - {{ subTest.biologicalReferenceInterval.max }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Comments (Optional)</h3>
+    <div class="form-group">
+      <label for="comments">Add any additional comments about the results</label>
+      <textarea 
+        id="comments" 
+        [(ngModel)]="comments" 
+        placeholder="Enter comments here... (will only appear in PDF if filled)"
+        rows="4"></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" (click)="saveReport()" class="primary">💾 {{ editingReportId ? 'Update' : 'Save' }} Report</button>
+    <button type="button" (click)="generatePDF()" class="secondary">📥 Download HTML</button>
+    <button type="button" (click)="printReport()" class="secondary">🖨️ Print</button>
+    <button type="button" (click)="resetForm()" class="danger">↻ Reset</button>
+  </div>
+</div>
