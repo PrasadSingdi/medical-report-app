@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+out-tsc/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/settings.json
+*.code-workspace

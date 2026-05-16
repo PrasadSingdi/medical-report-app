@@ -1,0 +1,53 @@
+{
+  "testManagement": {
+    "enabled": true,
+    "version": "1.0",
+    "coverage": {
+      "thresholds": {
+        "lines": 95,
+        "branches": 95,
+        "functions": 95,
+        "statements": 95
+      },
+      "report": {
+        "formats": ["html", "json", "text-summary"],
+        "outputPath": "./coverage"
+      }
+    },
+    "testing": {
+      "framework": "jasmine",
+      "runner": "karma",
+      "browser": "ChromeHeadless",
+      "testFilePattern": "**/*.spec.ts"
+    },
+    "components": {
+      "srcPath": "./src/app/components",
+      "specPattern": "**/*.component.spec.ts",
+      "generateMissingSpecs": true,
+      "testCasesPerMethod": 4
+    },
+    "services": {
+      "srcPath": "./src/app/services",
+      "specPattern": "**/*.service.spec.ts",
+      "generateMissingSpecs": true
+    },
+    "documentation": {
+      "outputPath": "./docs/test-cases",
+      "mainFile": "TEST_CASES.md",
+      "autoUpdate": true
+    },
+    "quality": {
+      "removeDuplicates": true,
+      "fixCodeSmells": true,
+      "autoFixFailingTests": true,
+      "enforceNamingConventions": true
+    },
+    "workflow": {
+      "name": "Angular Test Management",
+      "triggers": ["push", "pull_request"],
+      "branches": ["main", "develop"],
+      "manualTrigger": true,
+      "scheduleEnabled": false
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "medical-report-app",
+  "version": "1.0.0",
+  "description": "Angular application for generating and downloading medical reports in PDF format",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --watch=false --code-coverage --browsers=ChromeHeadless",
+    "test:watch": "ng test --watch=true",
+    "test:headless": "ng test --watch=false --browsers=ChromeHeadless",
+    "generate-specs": "node .github/scripts/generate-spec-files.js",
+    "generate-tests": "node .github/scripts/generate-tests.js",
+    "fix-tests": "node .github/scripts/fix-failing-tests.js",
+    "coverage:report": "node .github/scripts/generate-coverage-report.js",
+    "coverage:html": "node .github/scripts/generate-coverage-html.js",
+    "coverage:check": "node .github/scripts/check-coverage.js",
+    "fix-smells": "node .github/scripts/fix-code-smells.js",
+    "remove-dupes": "node .github/scripts/remove-duplicates.js",
+    "update-docs": "node .github/scripts/update-test-docs.js",
+    "test:full": "npm run test && npm run coverage:report && npm run coverage:html && npm run update-docs"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^17.0.0",
+    "@angular/common": "^17.0.0",
+    "@angular/compiler": "^17.0.0",
+    "@angular/core": "^17.0.0",
+    "@angular/forms": "^17.0.0",
+    "@angular/platform-browser": "^17.0.0",
+    "@angular/platform-browser-dynamic": "^17.0.0",
+    "@angular/router": "^17.0.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.6.0",
+    "zone.js": "^0.14.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^17.0.0",
+    "@angular/cli": "^17.0.0",
+    "@angular/compiler-cli": "^17.0.0",
+    "@types/node": "^20.0.0",
+    "typescript": "~5.2.0"
+  }
+}

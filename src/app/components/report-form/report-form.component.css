@@ -1,0 +1,293 @@
+.card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+.form-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.form-section:last-child {
+  border-bottom: none;
+}
+
+h3 {
+  color: #1a73e8;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.required {
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+h4 {
+  color: #424242;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+h5 {
+  color: #424242;
+  margin: 0;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #424242;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 5px rgba(26, 115, 232, 0.3);
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.input-group input {
+  flex: 1;
+}
+
+.input-group button {
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  white-space: nowrap;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.tests-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.available-tests,
+.selected-tests {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.test-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.test-item {
+  flex: 1;
+}
+
+.test-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #e8f0fe;
+  color: #1a73e8;
+  border: 1px solid #d2e3fc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.test-btn:hover {
+  background-color: #d2e3fc;
+  border-color: #1a73e8;
+}
+
+.test-card {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f0f9ff;
+  border: 1px solid #cde7f6;
+  border-radius: 4px;
+}
+
+.test-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #cde7f6;
+}
+
+.sub-tests-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sub-tests-table th {
+  background-color: #e0e0e0;
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #1a73e8;
+}
+
+.sub-tests-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.sub-tests-table input {
+  padding: 6px;
+  font-size: 12px;
+}
+
+.sub-tests-table tbody tr.below-min {
+  font-weight: bold;
+  color: #d32f2f;
+  background-color: #ffebee;
+}
+
+.sub-tests-table tbody tr.above-max {
+  color: #f57c00;
+  background-color: #fff3e0;
+}
+
+.gender-specific {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #f0f9ff;
+  border-left: 3px solid #1a73e8;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.gender-specific label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin: 0;
+}
+
+.gender-specific input {
+  margin-right: 8px;
+  width: auto;
+}
+
+.gender-ref {
+  margin-top: 5px;
+  padding: 5px;
+  background-color: white;
+  border-radius: 3px;
+  color: #424242;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: #999;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.form-actions button {
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.form-actions button.primary {
+  background-color: #1a73e8;
+  color: white;
+}
+
+.form-actions button.primary:hover {
+  background-color: #1557b0;
+}
+
+.form-actions button.secondary {
+  background-color: #34a853;
+  color: white;
+}
+
+.form-actions button.secondary:hover {
+  background-color: #2d8e47;
+}
+
+.form-actions button.danger {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.form-actions button.danger:hover {
+  background-color: #b71c1c;
+}
+
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .tests-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}

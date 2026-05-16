@@ -1,0 +1,6 @@
+- Install dependencies with `npm install` before starting
+- Run `npm start` to launch the development server
+- The application uses in-memory storage; data is not persisted on page refresh
+- For production, integrate with a backend database
+- PDF generation uses pdfmake library
+- All components are standalone and use the new Angular standalone API

@@ -1,0 +1,36 @@
+<nav class="sidebar">
+  <div class="logo">
+    <h2>🏥 Medical Lab</h2>
+  </div>
+  
+  <ul class="nav-menu">
+    <li>
+      <button 
+        (click)="navigateTo('create')"
+        [class.active]="activeView === 'create'"
+        class="nav-btn">
+        📄 Create Report
+      </button>
+    </li>
+    <li>
+      <button 
+        (click)="navigateTo('list')"
+        [class.active]="activeView === 'list'"
+        class="nav-btn">
+        📋 View Reports
+      </button>
+    </li>
+    <li>
+      <button 
+        (click)="navigateTo('tests')"
+        [class.active]="activeView === 'tests'"
+        class="nav-btn">
+        🧪 Manage Tests
+      </button>
+    </li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <p>Medical Report Generator v1.0</p>
+  </div>
+</nav>

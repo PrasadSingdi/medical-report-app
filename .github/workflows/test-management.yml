@@ -1,0 +1,124 @@
+name: 'Angular Test Management'
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'src/**/*.ts'
+      - 'src/**/*.html'
+      - '!src/**/*.spec.ts'
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  test-management:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Get modified components
+        id: modified
+        run: |
+          echo "Getting git status..."
+          git diff --name-only HEAD~1 HEAD > /tmp/modified_files.txt || echo "src/**/*.ts" > /tmp/modified_files.txt
+          cat /tmp/modified_files.txt
+
+      - name: Generate missing spec files
+        run: |
+          node .github/scripts/generate-spec-files.js
+        continue-on-error: true
+
+      - name: Generate/Update test cases
+        run: |
+          node .github/scripts/generate-tests.js
+        continue-on-error: true
+
+      - name: Run component tests
+        id: test
+        run: |
+          echo "Running individual component tests..."
+          npm run test -- --watch=false --code-coverage 2>&1 | tee /tmp/test_output.txt
+        continue-on-error: true
+
+      - name: Fix failing tests
+        if: failure()
+        run: |
+          node .github/scripts/fix-failing-tests.js
+          echo "Running tests again after fixes..."
+          npm run test -- --watch=false --code-coverage
+        continue-on-error: true
+
+      - name: Generate coverage report
+        run: |
+          node .github/scripts/generate-coverage-report.js
+        continue-on-error: true
+
+      - name: Check coverage thresholds
+        run: |
+          node .github/scripts/check-coverage.js
+
+      - name: Generate coverage HTML
+        run: |
+          node .github/scripts/generate-coverage-html.js
+
+      - name: Create/Update test case documentation
+        run: |
+          node .github/scripts/update-test-docs.js
+        continue-on-error: true
+
+      - name: Remove duplicate test cases
+        run: |
+          node .github/scripts/remove-duplicates.js
+        continue-on-error: true
+
+      - name: Fix code smells
+        run: |
+          node .github/scripts/fix-code-smells.js
+        continue-on-error: true
+
+      - name: Final test run
+        run: |
+          echo "Running final comprehensive tests..."
+          npm run test -- --watch=false --code-coverage --browsers=ChromeHeadless
+          
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: coverage-reports
+          path: coverage/
+          retention-days: 30
+
+      - name: Comment PR with test results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            const coveragePath = './coverage/index.html';
+            let comment = '## ✅ Test Management Report\n\n';
+            if (fs.existsSync(coveragePath)) {
+              comment += '- ✅ Tests executed successfully\n';
+              comment += '- 📊 Coverage report generated\n';
+              comment += '- 📁 Check artifacts for detailed coverage\n';
+            }
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+        continue-on-error: true

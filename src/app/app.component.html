@@ -1,0 +1,20 @@
+<div class="main-layout">
+  <app-sidebar (viewChanged)="setView($event)"></app-sidebar>
+  <div class="content">
+    <div class="container">
+      <h1>{{ title }}</h1>
+      
+      <div [ngSwitch]="currentView">
+        <div *ngSwitchCase="'create'">
+          <app-report-form></app-report-form>
+        </div>
+        <div *ngSwitchCase="'list'">
+          <app-report-list></app-report-list>
+        </div>
+        <div *ngSwitchCase="'tests'">
+          <app-test-management></app-test-management>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
